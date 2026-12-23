@@ -1,0 +1,11 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Booked; 25 bookings,"msg='Booked BOOKING-0025', bookings=25, queued=0",PASS,evidence/T01.png
+T02,Missing or empty input,"Rejected, missing fields named","msg='Missing: service, slot, technician', bookings=24, queued=0",PASS,evidence/T02.png
+T03,Constraint violation: busy technician,Rejected,"msg='Tech-B already has an active booking at 09:00', bookings=24, queued=0",PASS,evidence/T03.png
+T04,Invalid ID format,Rejected,"msg='Booking ID must look like BOOKING-0001', bookings=24, queued=0",PASS,evidence/T04.png
+T05,Duplicate ID,Rejected,"msg='Duplicate booking ID', bookings=24, queued=0",PASS,evidence/T05.png
+T06,Offline booking (simulated),"Queued, not added","msg='Queued BOOKING-0025', bookings=24, queued=1",PASS,evidence/T06.png
+T07,Queue survives reload,"Synced on reload (online); 25 bookings, 0 queued","msg='Synced 1, failed 0', bookings=25, queued=0",PASS,evidence/T07.png
+T08,Reconnect sync (simulated),Queued booking added,"msg='Synced 1, failed 0', bookings=25, queued=0",PASS,evidence/T08.png
+T09,Browser network offline,"Queued, not added","msg='Queued BOOKING-0025', bookings=24, queued=1",PASS,evidence/T09.png
+T10,Browser network restored,Auto sync,"msg='Synced 1, failed 0', bookings=25, queued=0",PASS,evidence/T10.png

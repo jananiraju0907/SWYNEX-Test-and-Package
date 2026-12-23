@@ -1,0 +1,11 @@
+T01 PASS msg='Booked BOOKING-0025', bookings=25, queued=0
+T02 FAIL msg='Booked BOOKING-0025', bookings=25, queued=0
+T03 PASS msg='Tech-B already has an active booking at 09:00', bookings=24, queued=0
+T04 PASS msg='Booking ID must look like BOOKING-0001', bookings=24, queued=0
+T05 PASS msg='Duplicate booking ID', bookings=24, queued=0
+T06 PASS msg='Queued BOOKING-0025', bookings=24, queued=1
+T07 FAIL msg='Synced 1, failed 0', bookings=24, queued=1
+T08 PASS msg='Synced 1, failed 0', bookings=25, queued=0
+T09 PASS msg='Queued BOOKING-0025', bookings=24, queued=1
+T10 PASS msg='Synced 1, failed 0', bookings=25, queued=0
+page errors: []
